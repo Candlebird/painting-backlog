@@ -384,7 +384,7 @@
       const u = state.user;
       el.innerHTML = u
         ? `${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : ''}<span class="muted">${esc(u.email)}</span><button data-act="signout">Sign out</button>`
-        : u === null ? '<button class="primary" data-act="signin">Sign in with Google</button>' : '';
+        : u === null ? '<button class="primary" data-act="signin">Sign in</button>' : '';
     }
 
     function render() {
@@ -410,10 +410,10 @@
       const err = state.error ? `<div class="notice err"><p>${esc(state.error)}</p><p><button data-act="dismiss">Dismiss</button></p></div>` : '';
       if (state.access === 'loading') return `${err}<p class="muted">Loading…</p>`;
       if (state.access === 'out') {
-        return `${err}<div class="notice"><p>Sign in with the Google account you use on the <a href="../crusade-dataslate/">Crusade Dataslate</a>. Every unit in the group's forces shows up here, model by model, and you track how far each one is painted.</p><p><button class="primary" data-act="signin">Sign in with Google</button></p></div>`;
+        return `${err}<div class="notice"><p>Sign in with the same account you use on the <a href="../crusade-dataslate/">Crusade Dataslate</a>. Every unit in the group's forces shows up here, model by model, and you track how far each one is painted.</p><p><button class="primary" data-act="signin">Sign in</button></p></div>`;
       }
       if (state.access === 'denied') {
-        return `${err}<div class="notice"><p>This Google account isn't in the Crusade campaign yet.</p><p>Open the <a href="../crusade-dataslate/">Dataslate</a> and ask to join; once the GM lets you in, your forces appear here.</p></div>`;
+        return `${err}<div class="notice"><p>This account isn't in the Crusade campaign yet.</p><p>Open the <a href="../crusade-dataslate/">Dataslate</a> and ask to join; once the GM lets you in, your forces appear here.</p></div>`;
       }
 
       const players = buildModel();
